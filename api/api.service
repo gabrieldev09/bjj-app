@@ -1,0 +1,14 @@
+[Unit]
+Description=API BJJ
+
+[Service]
+User=root
+ExecStart=/bin/sh -c "/usr/bin/java -Xmx512m -jar /opt/api.jar --spring.config.location=/opt/config/application.properties >> /opt/api.log"
+SuccessExitStatus=143
+
+TimeoutStopSec=10
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,4 @@
+#EDIT nano /etc/systemd/system/admin-api.service
+#PASTE api.service
+#RUN systemctl enable admin-api
+#RUN systemctl daemon-reload

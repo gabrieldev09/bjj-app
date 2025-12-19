@@ -1,0 +1,14 @@
+[Unit]
+Description=Admin API BJJ
+
+[Service]
+User=root
+ExecStart=/bin/sh -c "/usr/bin/java -Xmx512m -jar /opt/admin-api.jar --spring.config.location=/opt/admin-config/application.properties >> /opt/admin-api.log"
+SuccessExitStatus=143
+
+TimeoutStopSec=10
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
